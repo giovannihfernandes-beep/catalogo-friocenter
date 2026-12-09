@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<!-- Versão: 2026-12-05 | 84 produtos | 98142 (Morango) com 2 fotos | 7267 (Pangas) com 3 -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrioCenter Pescados — Catálogo de Produtos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root {
+  --bg:       #081428;
+  --surface:  #0F2545;
+  --surface-2:#153057;
+  --line:     #284B79;
+  --text:     #F3F6FA;
+  --muted:    #93A9C8;
+  --gold:     #FFC607;
+  --gold-soft:#3D2E05;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  padding: 40px 24px 80px;
+  min-height: 100vh;
+}
+
+/* ── FUNDO DECORATIVO ── */
+.bg-art { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-art svg { position: absolute; color: var(--gold); opacity: 0.05; }
+
+/* ── LAYOUT ── */
+.wrap { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+header { margin-bottom: 36px; }
+.brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.brand-icon {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 2px var(--gold);
+  display: flex; align-items: center; justify-content: center; font-size: 20px;
+}
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted);
+}
+h1 {
+  font-family: 'Fraunces', serif; font-weight: 600;
+  font-size: clamp(26px, 4vw, 38px); margin: 0 0 8px;
+  letter-spacing: -.01em;
+}
+.subtitle { color: var(--muted); font-size: 15px; max-width: 620px; line-height: 1.6; }
+
+/* ── FILTROS ── */
+.filters { display: flex; gap: 10px; margin: 28px 0 20px; flex-wrap: wrap; align-items: center; }
+
+.search-input {
+  flex: 1; min-width: 220px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--text); padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-family: 'Inter', sans-serif;
+  transition: border-color .15s;
+}
+.search-input:focus { outline: none; border-color: var(--gold); }
+.search-input::placeholder { color: var(--muted); }
+
+.cat-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.cat-btn {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--muted); padding: 8px 14px; border-radius: 8px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.cat-btn:hover { color: var(--text); border-color: #3a5a8a; }
+.cat-btn.active { background: var(--gold); color: #0A1730; border-color: var(--gold); font-weight: 600; }
+
+/* ── MENU ESPÉCIES ── */
+.species-menu {
+  margin: 0 0 14px;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.species-btn {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+  color: var(--muted); padding: 8px 16px; border-radius: 20px;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.species-btn:hover { color: var(--text); border-color: #3a5a8a; }
+.species-btn.active { background: var(--gold); color: #0A1730; border-color: var(--gold); font-weight: 600; }
+.species-label {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+  color: var(--muted); text-transform: uppercase; letter-spacing: .08em;
+  width: 100%; margin-bottom: 4px;
+}
+
+/* ── CONTAGEM ── */
+.result-count {
+  font-family: 'IBM Plex Mono', monospace; font-size: 12px;
+  color: var(--muted); margin-bottom: 16px; letter-spacing: .04em;
+}
+
+.species-menu:empty { display: none; margin: 0; }
+.result-count { margin-top: 12px; }
+.species-btn:disabled { opacity: .3; cursor: not-allowed; }
+.species-btn:disabled:hover { color: var(--muted); border-color: var(--line); }
+.type-select { margin: 0 0 14px; }
+.type-select label { display: block; }
+.type-select select {
+  width: 100%; max-width: 360px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 36px 10px 14px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px;
+  cursor: pointer; transition: border-color .15s;
+  -webkit-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%2393A9C8' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 14px center;
+}
+.type-select select:hover { border-color: #3a5a8a; }
+.type-select select:focus { outline: none; border-color: var(--gold); }
+.type-select select option, .type-select select optgroup { background: var(--surface); color: var(--text); }
+
+/* ── GRID DE CARDS ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden;
+  cursor: pointer; transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.card:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(255, 198, 7, 0.08);
+}
+
+.card-img-wrap { position: relative; width: 100%; height: 200px; overflow: hidden; background: var(--surface-2); }
+.card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+.card:hover .card-img-wrap img { transform: scale(1.04); }
+
+.no-img {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px; color: var(--muted); font-size: 13px;
+}
+.no-img span { font-size: 28px; opacity: .4; }
+
+.card-cat-badge {
+  position: absolute; top: 10px; left: 10px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+  letter-spacing: .06em; text-transform: uppercase;
+  background: rgba(8, 20, 40, .75); color: var(--gold);
+  border: 1px solid rgba(255,198,7,.3);
+  padding: 3px 8px; border-radius: 20px;
+  backdrop-filter: blur(4px);
+}
+
+.card-body { padding: 14px 16px 16px; }
+.card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.card-code { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: var(--gold); }
+.card-marca { font-size: 11px; color: var(--muted); }
+.card-name { font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--text); }
+
+/* ── EMPTY ── */
+.empty { text-align: center; color: var(--muted); padding: 60px 20px; font-size: 14px; }
+.empty-icon { font-size: 40px; display: block; margin-bottom: 12px; opacity: .4; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(4, 8, 20, .95); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; z-index: 100;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; width: 100%; height: 100%;
+  max-width: 100vw; max-height: 100vh;
+  overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0,0,0,.6);
+  animation: modalIn .2s ease;
+}
+@keyframes modalIn { from { opacity:0; transform:scale(.97); } to { opacity:1; transform:none; } }
+
+.modal-img-wrap { flex: 1; width: 100%; background: #060f1e; overflow: hidden; min-height: 0; }
+.modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.modal-img-wrap .no-img { height: 100%; }
+
+.modal-body { padding: 22px 24px 28px; }
+.modal-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px; }
+.modal-code { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--gold); }
+.modal-marca { font-size: 12px; color: var(--muted); }
+.modal-cat { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 2px 10px; margin-bottom: 10px; }
+.modal-name { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; line-height: 1.3; margin-bottom: 20px; }
+
+.modal-actions { display: flex; gap: 10px; }
+.btn-primary {
+  flex: 1; padding: 12px; border-radius: 8px; border: none;
+  background: var(--gold); color: #0A1730;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace; transition: opacity .15s;
+  text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-primary:hover { opacity: .85; }
+.btn-secondary {
+  padding: 12px 20px; border-radius: 8px;
+  border: 1px solid var(--line); background: none;
+  color: var(--muted); font-size: 13px; cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace; transition: all .15s;
+}
+.btn-secondary:hover { color: var(--text); border-color: #4a6080; }
+
+/* ── CARROSSEL ── */
+.carousel { position: relative; width: 100%; height: 100%; background: #060f1e; overflow: hidden; }
+.carousel-track { display: flex; height: 100%; transition: transform .3s ease; }
+.carousel-track img { min-width: 100%; height: 100%; object-fit: contain; flex-shrink: 0; display: block; }
+.carousel-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(8,20,40,.75); border: 1px solid var(--line);
+  color: var(--text); width: 36px; height: 36px; border-radius: 50%;
+  font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px); transition: background .15s; z-index: 2;
+}
+.carousel-btn:hover { background: rgba(255,198,7,.2); border-color: var(--gold); }
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+.carousel-dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 4px; }
+.carousel-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); cursor: pointer; transition: background .15s; border: none; }
+.carousel-dot.active { background: var(--gold); }
+.carousel-dl-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.carousel-dl-btns .btn-primary { font-size: 12px; padding: 10px 12px; }
+
+/* ── FOOTER ── */
+footer {
+  margin-top: 60px; color: var(--muted); font-size: 12px;
+  line-height: 1.6; border-top: 1px solid var(--line); padding-top: 18px;
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 600px) {
+  body { padding: 24px 16px 60px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .filters { flex-direction: column; }
+  .search-input { min-width: unset; width: 100%; }
+  .modal-actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- Fundo decorativo -->
+<div class="bg-art">
+  <svg viewBox="0 0 28 24" style="width:260px;top:-40px;left:-60px;transform:rotate(-8deg)" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M5 12c0-4.5 5-8 12-8 5 0 8.5 3 10 8-1.5 5-5 8-10 8-7 0-12-3.5-12-8z"/>
+    <path d="M5 12 1 7v10z"/>
+    <circle cx="21" cy="10" r=".9" fill="currentColor" stroke="none"/>
+  </svg>
+  <svg viewBox="0 0 28 24" style="width:220px;top:60%;right:-50px;transform:rotate(14deg)" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M4 13c0-3 6-9 14-9 4.5 0 7.5 4 9 9-1.5 5-4.5 9-9 9-8 0-14-6-14-9z"/>
+    <path d="M11 4.5C12 7 12.5 10 12.5 13c0 3-.5 6-1.5 8.5"/>
+    <path d="M4 13 0 8v10z"/>
+  </svg>
+  <svg viewBox="0 0 22 24" style="width:180px;top:20%;right:4%;transform:rotate(-18deg)" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M11 21c-4-5-7-8.5-7-12.5C4 5 7 3 11 3s7 2 7 5.5c0 4-3 7.5-7 12.5z"/>
+    <circle cx="9" cy="10" r=".7" fill="currentColor" stroke="none"/>
+    <circle cx="13" cy="11" r=".7" fill="currentColor" stroke="none"/>
+    <circle cx="11" cy="14.5" r=".7" fill="currentColor" stroke="none"/>
+  </svg>
+  <svg viewBox="0 0 28 24" style="width:160px;top:38%;left:-30px;transform:rotate(-5deg)" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M6 12c0-3.2 4.5-6 11-6 5 0 8 2.7 9 6-1 3.3-4 6-9 6-6.5 0-11-2.8-11-6z"/>
+    <circle cx="18" cy="10.5" r=".7" fill="currentColor" stroke="none"/>
+    <circle cx="14" cy="13" r=".7" fill="currentColor" stroke="none"/>
+  </svg>
+</div>
+
+<div class="wrap">
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="brand-row">
+      <div class="eyebrow">Catálogo &middot; FrioCenter Pescados</div>
+    </div>
+    <h1>Catálogo de Produtos</h1>
+    <p class="subtitle">Digite o nome ou código para localizar o item e baixar as fotos oficiais.</p>
+  </header>
+
+  <!-- FILTROS -->
+  <div class="filters">
+    <input
+      class="search-input"
+      type="text"
+      id="searchInput"
+      placeholder="Busque por código ou nome..."
+      oninput="onSearch()"
+    >
+  </div>
+
+  <!-- MENU POR CATEGORIA > CORTE -->
+  <div class="species-menu" id="groupMenu"></div>
+  <div class="species-menu" id="cutMenu"></div>
+
+  <!-- MENU SUSPENSO POR TIPO DE PEIXE -->
+  <div class="type-select" id="typeWrap" style="display:none">
+    <label class="species-label" id="typeLabel" for="typeSelect">Tipo de peixe</label>
+    <select id="typeSelect" onchange="setType(this.value)"></select>
+  </div>
+
+  <!-- CONTAGEM -->
+  <div class="result-count" id="resultCount"></div>
+
+  <!-- GRID -->
+  <div class="grid" id="grid"></div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-img-wrap" id="modalImgWrap"></div>
+    <div class="modal-body">
+      <div class="modal-top">
+        <span class="modal-code" id="modalCode"></span>
+        <span class="modal-marca" id="modalMarca"></span>
+      </div>
+      <span class="modal-cat" id="modalCat"></span>
+      <div class="modal-name" id="modalName"></div>
+      <div class="modal-actions" id="modalActions">
+        <a class="btn-primary" id="modalBtnDl" href="#">⬇ Baixar foto</a>
+        <button class="btn-secondary" onclick="closeModal()" style="padding:12px 16px;font-size:18px;line-height:1;">✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  FrioCenter Pescados &middot; Catálogo de produtos &middot;
+  Estrutura preparada para integração com <code>products.json</code>.
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────
+// PRODUTOS
+// Futuramente, substitua este array por um fetch('products.json')
+// Cada produto: { codigo, nome, categoria, marca, imagem }
+// imagem: URL externa (string) ou null se não houver foto
+// ─────────────────────────────────────────────────────────────────────
+const PRODUCTS = [
+  {
+    codigo:    "65415",
+    nome:      "Saithe File Com Pele Congelado 1 A 1.5KG CX 10KG",
+    categoria:   "Saithe",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1785949704/WhatsApp_Image_2026-08-03_at_16.07.15_yss9oc.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/65415_-_SAITHE_FILE_CPELE_CONG_1_A_1.5KG_CX_10KG_1_jwo6z2.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/65415_-_SAITHE_FILE_CPELE_CONG_1_A_1.5KG_CX_10KG_ytyc5y.jpg"
+    ]
+  },
+  {
+    codigo:    "43033",
+    nome:      "Lula Aneis Congelado Agranel",
+    categoria:   "Lula",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1785955559/WhatsApp_Image_2026-08-03_at_16.05.41_1_ovh14x.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409225/43033_-_LULA_ANEIS_CONGELADO_AGRANEL_CX_10KG_1_wofuva.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409226/43033_-_LULA_ANEIS_CONGELADO_AGRANEL_CX_10KG_2_dqj8ql.jpg"
+    ]
+  },
+  {
+    codigo:    "7267",
+    nome:      "Pangas File Sem Gordura Congelado IQF Agranel",
+    categoria:   "Pangas",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1785962597/WhatsApp_Image_2026-08-05_at_17.36.05_yo2igy.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409225/7267_-_PANGAS_FILE_SGORDURA_CONG_IQF_AGR_CX10KG_1_aq22vy.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409225/7267-_PANGAS_FILE_SGORDURA_CONG_IQF_AGR_CX10KG_ja7f1f.jpg"
+    ]
+  },
+  {
+    codigo:    "11028",
+    nome:      "Tilapia File Resfriado CX 5KG",
+    categoria:   "Tilápia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789733792/11028_-_TILAPIA_FILE_RESFRIADO_CX_5KG_w549hv.jpg"]
+  },
+  {
+    codigo:    "55149",
+    nome:      "Tambaqui Costela Cong (Sem Espinhas) 75G PCT 5KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1786125435/55149_TAMBAQUI_COSTELA_CONG_SEM_ESPINHAS_75G_PCT_5KG_nspacj.png"]
+  },
+  {
+    codigo:    "11012",
+    nome:      "Tilapia File Congelado AGR CX 10KG",
+    categoria:   "Tilápia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789733792/11012_-_TILAPIA_FILE_CONGELADO_AGR_CX_10KG_uppgxc.jpg"]
+  },
+  {
+    codigo:    "210",
+    nome:      "Pintado Surubim HG G 48 Congelado SC 35KG",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136883/210_-_PINTADOSURUBIM_HG_G_48_CONGELADO_SC_35KG_avktkg.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136887/210_-_PINTADOSURUBIM_HG_G_48_CONGELADO_SC_35KG_2_d2x8xy.jpg"
+    ]
+  },
+  {
+    codigo:    "4400",
+    nome:      "Jau HG P 1-6KG Congelado SC 30KG",
+    categoria:   "Jaú",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136883/4400_-_JAU_HG_P_1-6KG_CONGELADO_SC_30KG_2_xqil9z.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136884/4400_-_JAU_HG_P_1-6KG_CONGELADO_SC_30KG_tglqpc.jpg"
+    ]
+  },
+
+  {
+    codigo:    "991402",
+    nome:      "Jau HG G 6-13KG SC 25KG",
+    categoria:   "Jaú",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136885/991402_-_JAU_HG_G_6-13KG_SC_25KG_2_ffkbcl.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1786136887/991402_-_JAU_HG_G_6-13KG_SC_25KG_jg965l.jpg"
+    ]
+  },
+  {
+    codigo:    "15212",
+    nome:      "Filhote P Evisc Ccab Cong SC 25KG",
+    categoria:   "Filhote",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471011/3443_-_FILHOTE_HG_M_24KG_SC_25KG_vddq5n.jpg"]
+  },
+  {
+    codigo:    "631",
+    nome:      "Piau Aracu Cviceras Agranel SC 25KG",
+    categoria:   "Piau / Aracu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/631_-_PIAU_ARACU_CVICERAS_AGRANEL_SC_25KG_edr78b.jpg"]
+  },
+  {
+    codigo:    "55004",
+    nome:      "Piau Aracu Eviscerado Congelado Agranel Saco",
+    categoria:   "Piau / Aracu",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/55004_-_PIAU_ARACU_EVISC_CONG._AGR_SC_25KG_z5cxgx.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409223/55004_-PIAU_ARACU_EVISC_CONG._AGR_SC_25KG_1_qbpt5r.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409222/55004_-PIAU_ARACU_EVISC_CONG._AGR_SC_25KG_2_tkutiz.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409227/55004_-PIAU_ARACU_EVISC_CONG._AGR_SC_25KG_3_szgu2r.jpg"
+    ]
+  },
+  {
+    codigo:    "77908",
+    nome:      "Tucunare Evisc M 0,71KG Congelado SC 25KG",
+    categoria:   "Tucunaré",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/77908_-_TUCUNARE_EVISC_M_0_71KG_CONGELADO_SC_25KG_xp40sf.jpg"]
+  },
+  {
+    codigo:    "77909",
+    nome:      "Tucunare Evisc P 700G Abaixo Congelado SC25K",
+    categoria:   "Tucunaré",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788530240/77909_-_TUCUNARE_EVISC_P_700G_ABAIXO_CONGELADO_SC25K_agtdvw.jpg"]
+  },
+  {
+    codigo:    "77609",
+    nome:      "Dourada PP Evisc Ccab Cong SC 25KG",
+    categoria:   "Dourada",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/77609_-DOURADA_PP_EVISC_CCAB_CONG_SC_25KG_ximp6m.jpg"]
+  },
+  {
+    codigo:    "77902",
+    nome:      "Barbado HG M 1-2 KG Congelado SC 25KG",
+    categoria:   "Barbado",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/77902_-_BARBADO_HG_M_1-2_KG_CONGELADO_SC_25KG_c11epm.jpg"]
+  },
+  {
+    codigo:    "77920",
+    nome:      "Barbado Evisc Ccab Cong KG",
+    categoria:   "Barbado",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788471010/77902_-_BARBADO_HG_M_1-2_KG_CONGELADO_SC_25KG_2_irdhtm.jpg"]
+  },
+  {
+    codigo:    "77610",
+    nome:      "Dourada File P Cong CX 20KG",
+    categoria:   "Dourada",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788896941/77610_-_DOURADA_FILE_P_CONG_CX_20KG_vtezik.jpg"]
+  },
+  {
+    codigo:    "32",
+    nome:      "Dourada Posta Congelado PCT 5KG",
+    categoria:   "Dourada",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788983633/32_-_DOURADA_POSTA_CONGELADO_PCT_5KG_nstoyn.jpg"]
+  },
+  {
+    codigo:    "55002",
+    nome:      "Filhote HG P 12KG Congelado SC 25KG",
+    categoria:   "Filhote",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788983633/55002_-_FILHOTE_HG_P_12KG_CONGELADO_SC_25KG_glmi60.jpg"]
+  },
+  {
+    codigo:    "15259",
+    nome:      "Camarao Cinza Desc Coz Cong IQF AGR 61/70 CX 20KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1788986760/15259_-_CAMARAO_CINZA_DESC_COZ_CONG_IQF_AGR_6170_CX_20KG_zhwynn.jpg"]
+  },
+  {
+    codigo:    "99916",
+    nome:      "Tilapia Fresca Eviscerada CX 20KG",
+    categoria:   "Tilápia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789047450/99916_-_TILAPIA_FRESCA_EVISCERADA_CX_20KG_sv15s9.jpg"]
+  },
+  {
+    codigo:    "55088",
+    nome:      "Tambaqui Banda Sem Esc Sem Esp Cong AGR KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789150191/55088_-_TAMBAQUI_BANDA_SESC_SESP_CONG_AGR_KG_-1_sjs3au.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789150191/55088_-_TAMBAQUI_BANDA_SESC_SESP_CONG_AGR_KG_-2_v7zwwd.jpg"
+    ]
+  },
+  {
+    codigo:    "7552",
+    nome:      "Piramutaba HG Cong SC 30KG",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789406968/7552_-_PIRAMUTABA_HG_CONG_SC_30KG_jdc2tw.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789406968/7552_-_PIRAMUTABA_HG_CONG_SC_30KG_1_ltvws2.jpg"
+    ]
+  },
+  {
+    codigo:    "9806",
+    nome:      "Zebra HG M Congelado SC 25KG",
+    categoria:   "Zebra",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789406968/9806_-_ZEBRA_HG_M_CONGELADO_SC_25KG_lkvggg.jpg"]
+  },
+  {
+    codigo:    "9807",
+    nome:      "Zebra HG P Congelado SC 25KG",
+    categoria:   "Zebra",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/9807_-_ZEBRA_HG_P_CONGELADO_SC_25KG_krtk0p.jpg"]
+  },
+  {
+    codigo:    "15215",
+    nome:      "Zebra P Evisc C Cabeca Cong SC 25KG",
+    categoria:   "Zebra",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/15215_-_ZEBRA_P_EVISC_CCABECA_CONG_SC_25KG_lojgae.jpg"]
+  },
+  {
+    codigo:    "5511",
+    nome:      "Pintado / Surubim Evis C Cab 3 A 5KG SC 35K",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/5511_-_PINTADOSURUBIM_EVIS_CCAB_3_A_5KG_SC35K_kzvoi7.jpg"]
+  },
+  {
+    codigo:    "54054",
+    nome:      "Mapara File Agranel Congelado CX 20KG",
+    categoria:   "Mapará",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/54054_-_MAPARA_FILE_AGRANEL_CONGELADO_CX_20KG_ifxxdp.jpg"]
+  },
+  {
+    codigo:    "65",
+    nome:      "Pintado / Surubim HG M 24KG Congelado SC 35KG",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/65_-_PINTADOSURUBIM_HG_M_24KG_CONGELADO_SC_35KG_itkwgn.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789406967/65_-PINTADOSURUBIM_HG_M_24KG_CONGELADO_SC_35KG_ucmpy0.jpg"
+    ]
+  },
+  {
+    codigo:    "4838",
+    nome:      "Mandira Evisc C/ Cabeca Cong SC 25KG",
+    categoria:   "Mandira",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503804/4838_-_MANDIRA_EVISC_CCABECA_CONG_SC_25KG_bdy8la.jpg"]
+  },
+  {
+    codigo:    "5246",
+    nome:      "Mapara Evisc C/ Cab Cong SC 25KG",
+    categoria:   "Mapará",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503804/5246_-_MAPARA_EVISC_CCAB_CONG_SC_25KG_tfrqx5.jpg"]
+  },
+  {
+    codigo:    "30027",
+    nome:      "Sardinha Inteira FrioCenter Cong 8X1KG",
+    categoria:   "Sardinha",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503804/30027_SARDINHA_INTEIRA_FRIOCENTER_CONG_8X1KG_v84lrp.jpg"]
+  },
+  {
+    codigo:    "35",
+    nome:      "Arraia File Congelada CX 20 KG",
+    categoria:   "Arraia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503804/35_-_ARRAIA_FILE_CONGELADA_CX_20_KG_lo49wx.jpg"]
+  },
+  {
+    codigo:    "15263",
+    nome:      "Pacu Inteiro Cong CX 20KG",
+    categoria:   "Pacu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503803/15263_-_PACU_INTEIRO_CONG_CX_20KG_jqxmrm.jpg"]
+  },
+  {
+    codigo:    "2828",
+    nome:      "Dourada File G Congelado CX 20KG",
+    categoria:   "Dourada",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789503804/2828_-_DOURADA_FILE_G_CONGELADO_CX_20KG_bdj36d.jpg"]
+  },
+  {
+    codigo:    "179",
+    nome:      "Tilapia Posta Congelado PCT 5KG",
+    categoria:   "Tilápia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789656167/179_-_TILAPIA_POSTA_CONGELADO_PCT_5KG_mewzus.jpg"]
+  },
+  {
+    codigo:    "180",
+    nome:      "Tilapia Posta Congelado 12X700GR PCT",
+    categoria:   "Tilápia",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789656167/180_-_TILAPIA_POSTA_CONGELADO_12X700GR_PCT_yvwk6g.jpg"]
+  },
+  {
+    codigo:    "58058",
+    nome:      "Pescada Amarela File (G) Cong AGR CX 20KG",
+    categoria:   "Pescada Amarela",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789652156/58058_-_PESCADA_AMARELA_FILE_G_CONG_AGR_CX_20KG_u5gihg.jpg"]
+  },
+  {
+    codigo:    "23023",
+    nome:      "Pescada Cambucu File Cong AGR CX 20KG",
+    categoria:   "Pescada Cambucu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1789652155/23023_-_PESCADA_CAMBUCU_FILE_CONG_AGR_CX_20KG_dgq6xq.jpg"]
+  },
+  {
+    codigo:    "98142",
+    nome:      "Morango Congelado Embalado Pacote Com 1,02 KG",
+    categoria:   "Morango",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1789733792/98142_-_MORANGO_CONG_EMBALADO_10X1.02KG_zopme6.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409222/98142_-_MORANGO_CONG_EMBALADO_10X1.02KG_edfjtf.jpg"
+    ]
+  },
+  {
+    codigo:    "18399",
+    nome:      "Pirarucu Manta (Cultivo) Cong AGR CX KG",
+    categoria:   "Pirarucu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790278728/18399_-_PIRARUCU_MANTA_CULTIVO_CONG_AGR_CX_KG_hq5hhy.jpg"]
+  },
+  {
+    codigo:    "99029",
+    nome:      "Matrinxa Eviscerado Congelado KG",
+    categoria:   "Matrinxã",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1790278728/99029_-_MATRINXA_EVISC_CONG_CX_20KG_anp7vp.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409233/99029_-_MATRINXA_EVISC_CONG_CX_20KG_1_bv0kio.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409230/99029_-_MATRINXA_EVISC_CONG_CX_20KG_2_y0ssjb.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409229/99029_-_MATRINXA_EVISC_CONG_CX_20KG_3_ygaajx.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409230/99029_-_MATRINXA_EVISC_CONG_CX_20KG_4_wymegc.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409230/99029_-_MATRINXA_EVISC_CONG_CX_20KG_5_ttjdlc.jpg"
+    ]
+  },
+  {
+    codigo:    "8005",
+    nome:      "Pirarucu Lombo Cultivo Cong CX +- 1 a 2KG",
+    categoria:   "Pirarucu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790278728/8005_-_PIRARUCU_LOMBO_CULTIVO_CONG_CX_-12KG_ifptdh.jpg"]
+  },
+  {
+    codigo:    "15301",
+    nome:      "Camarao Vann Desc Evisc Cong 60X80 6X2KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790278728/15301_CAMARAO_VANN_DESC_EVISC_CONG_60X80_6X2KG_tounl2.jpg"]
+  },
+  {
+    codigo:    "78004",
+    nome:      "Pintado Posta (Cultivo) Especial Cong 2X5KG",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790348661/78004_-_PINTADO_POSTA_CULTIVO_ESPECIAL_CONG_2X5KG_rywgxh.jpg"]
+  },
+  {
+    codigo:    "6801",
+    nome:      "Surubim Posta Cong AGR CX 20KG",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790348651/6801_-_SURUBIM_POSTA_CONG_AGR_CX_20KG_it6xyw.jpg"]
+  },
+  {
+    codigo:    "67",
+    nome:      "Pintado Surubim Posta M Esp Cong PCT 5K",
+    categoria:   "Pintado / Surubim",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790348643/67_-_PINTADOSURUBIM_POSTA_M_ESP_CONG_PCT_5K_zlaogy.jpg"]
+  },
+  {
+    codigo:    "15270",
+    nome:      "Tambaqui Banda S/ Espinha 1.6-2.0KG Cong AGR CX Peso Variável",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624953/15270_-_TAMBAQUI_BANDA_SESP_16-20_CONG_AGR_CX_PESO_VARIAVEL_aedfsm.jpg"]
+  },
+  {
+    codigo:    "15268",
+    nome:      "Curimata Eviscerado Congelado CX 20KG",
+    categoria:   "Curimata",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1790624953/15268_-_CURIMATA_EVISC_CONG_CX_20KG_fr77lg.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1792689934/15268_-_CURIMATA_EVISC_CONG_CX_20KG_xycyl9.jpg"
+    ]
+  },
+  {
+    codigo:    "99926",
+    nome:      "Tambaqui Banda S/ Espinha 1.0-1.4KG Cong AGR CX Peso Variável",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624954/99926_-_TAMBAQUI_BANDA_SESP_1.0-1.4KG_CONG_AGR_CX_PESO_VARI%C3%81VEL_mys419.jpg"]
+  },
+  {
+    codigo:    "99928",
+    nome:      "Tambaqui Banda S/ Espinha 1.4-1.6KG Cong AGR CX Peso Variável",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624953/99928_-_TAMBAQUI_BANDA_SESP_1.4-1.6KG_CONG_AGR_CX_PESO_VARI%C3%81VEL_wwr1fb.jpg"]
+  },
+  {
+    codigo:    "157",
+    nome:      "Pirarara Posta Congelado (Sem Carapaça) PCT 5KG",
+    categoria:   "Pirarara",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/157_-_PIRARARA_POSTA_CONG_S_CARAPACA_PCT_5KG_wie7xw.jpg"]
+  },
+  {
+    codigo:    "991905",
+    nome:      "Piramutaba Sem Cabeça GG Congelado SC 25KG",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/991905_-_PIRAMUTABA_HG_GG_CONG_SC_25KG_h73c72.jpg"]
+  },
+  {
+    codigo:    "9608",
+    nome:      "Traira G Eviscerada SC 20 KG",
+    categoria:   "Traira",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/9608_-_TRAIRA_G_EVISC_SC_20_KG_1_iw7f7h.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/9608_-_TRAIRA_G_EVISC_SC_20_KG_2_fekyce.jpg"
+    ]
+  },
+  {
+    codigo:    "77778",
+    nome:      "Lambari FrioCenter Sem Escama Eviscerada Cong 18X500GR",
+    categoria:   "Lambari",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/77778_-_LAMBARI_FRIOCENTER_SESC_EVISC_CONG_18X500GR_jzrcak.jpg"]
+  },
+  {
+    codigo:    "18319",
+    nome:      "Tambaqui Sem Escama Fresco P 1.8 A 2.5KG CX 20KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1790624952/IMG_20260928_135442332_HDR_2_oh64cb.jpg"]
+  },
+  {
+    codigo:    "230252",
+    nome:      "Camarao Cinza Sem Cabeça 51/60 Cong Bloco 5X2KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/230252_-_CAMARAO_CINZA_SCAB_5160_CONG_BLOCO_5X2KG_m8dte8.jpg"]
+  },
+  {
+    codigo:    "31020",
+    nome:      "Batata Simplot 10MM Congelada 7X2KG",
+    categoria:   "Batata",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689934/31020_-_BATATA_SIMPLOT_10MM_CONG_7X2KG_uwmned.jpg"]
+  },
+  {
+    codigo:    "15225",
+    nome:      "Camarao Cinza Sem Cabeça 41/50 Cong Bloco 8X2KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689934/15225_-_CAMARAO_CINZA_S_CAB_4150_CONG_BLOCO_8X2KG_siilhm.png"]
+  },
+  {
+    codigo:    "18361",
+    nome:      "Salmao Coho Sem Cabeça 4 KG Acima Congelado CX 25 KG",
+    categoria:   "Salmão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689934/18361_-_SALMAO_COHO_HG_4_KG_ACIMA_CONG_CX_25_KG_zijmzc.jpg"]
+  },
+  {
+    codigo:    "55102",
+    nome:      "Tambaqui Banda Sem Escama Sem Espinha Sem Cabeça 800G Abaixo Congelado KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/55102_-_TAMBAQUI_BANDA_SESC_SESP_SCAB_800G_ABAIXO_CONG_KG_rjr8zy.jpg"]
+  },
+  {
+    codigo:    "15250",
+    nome:      "Camarao Santana (Rosa) Congelado Eviscerado Cauda 41/50 3X5KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/15250_-_CAMARAO_SANTANA_ROSA_CONG_EVISC_CAUDA_4150_3X5KG_zxdoic.jpg"]
+  },
+  {
+    codigo:    "79",
+    nome:      "Piramutaba Posta Congelada M Especial PCT 5KG",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689932/79_-_PIRAMUTABA_POSTA_CONGELADA_M_ESPECIAL_PCT_5KG_essfyl.jpg"]
+  },
+  {
+    codigo:    "7280",
+    nome:      "Dourada Posta PP Congelado PCT 5KG",
+    categoria:   "Dourada",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/7280_-_DOURADA_POSTA_PP_CONGELADO_PCT_5KG_xsitxe.jpg"]
+  },
+  {
+    codigo:    "15391",
+    nome:      "Camarao Sete Barbas Sem Cabeça Congelado 7X2",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689932/15391_-_CAMARAO_SETE_BARBAS_SCAB_CONG_7X2_s5vpjr.jpg"]
+  },
+  {
+    codigo:    "99059",
+    nome:      "Tambaqui Costela Congelada AGR CX 20KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/99059_-TAMBAQUI_COSTELA_CONGELADA_AGR_CX_20KG_lh57we.jpg"]
+  },
+  {
+    codigo:    "98146",
+    nome:      "Bacalhau Desfiado Dessalgado Congelado Jessy 10X500G",
+    categoria:   "Bacalhau",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/98146_-_BACALHAU_DESFIADO_DESSAL_CONG_JESSY_10X500G_rtjwsa.jpg"]
+  },
+  {
+    codigo:    "37009",
+    nome:      "Merluza File Congelada Argentina CX 21KG",
+    categoria:   "Merluza",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/37009_-_MERLUZA_FILE_CONG_ARGENTINA_CX21KG_kohzm3.jpg"]
+  },
+  {
+    codigo:    "77785",
+    nome:      "Piramutaba Congelada Posta Com Pele 10X700GR BDJ",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689933/77785_-_PIRAMUTABA_CONG_POSTA_CPELE_10X700GR_BDJ_grkkeg.jpg"]
+  },
+  {
+    codigo:    "77884",
+    nome:      "Mapara Congelado Posta 12X700GR PCT",
+    categoria:   "Mapará",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689932/77884_-_MAPARA_CONGELADO_POSTA_12X700GR_PCT_1_shuzmd.jpg"]
+  },
+  {
+    codigo:    "77781",
+    nome:      "Mapara Congelado Posta Com Pele 10X700GR BDJ",
+    categoria:   "Mapará",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/77781_-_MAPARA_CONGELADO_POSTA_COM_PELE_10X700GR_BDJ_l65svl.jpg"]
+  },
+  {
+    codigo:    "78",
+    nome:      "Piramutaba Posta Congelada G PCT 5KG",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/78_-_PIRAMUTABA_POSTA_CONGELADA_G_PCT_5KG_gmkr80.jpg"]
+  },
+  {
+    codigo:    "22097",
+    nome:      "Cara de Gato Com Cabeça Congelado SC 25KG",
+    categoria:   "Cara de Gato",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689931/22097_-_CARA_DE_GATO_C_CAB_CONG_SC_25KG_dq1fbd.jpg"]
+  },
+  {
+    codigo:    "101187",
+    nome:      "Salmao File Congelado Skin 14X500G",
+    categoria:   "Salmão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/101187_-SALMAO_FILE_CONGELADO_SKIN_14X500G_eelu97.jpg"]
+  },
+  {
+    codigo:    "51003",
+    nome:      "Tambaqui Banda Sem Escama Sem Espinha Sem Cabeça 800G Acima Congelado KG",
+    categoria:   "Tambaqui",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/51003_-_TAMBAQUI_BANDA_SESC_SESP_SCAB_800G_ACIMA_CONG_KG_ujjfqr.jpg"]
+  },
+  {
+    codigo:    "11770",
+    nome:      "Camarao Santana 31/40 Eviscerado Congelado Skin 14X300G",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/11770_-CAMARAO_SANTANA_3140_EVIS_CONG_SKIN_14X300G_ei0h5o.jpg"]
+  },
+  {
+    codigo:    "50081",
+    nome:      "Camarao Sete Barbas Desc Cong 7X2KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/50081_-_CAMARAO_SETE_BARBAS_DESC_CONG_7X2KG_ztr5nu.jpg"]
+  },
+  {
+    codigo:    "15213",
+    nome:      "Piranambu Eviscerado Com Cabeça Congelado SC 25KG",
+    categoria:   "Piranambu",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/15213_-_PIRANAMBU_EVISC_CCAB_CONG_SC_25KG_axj1xv.jpg"]
+  },
+  {
+    codigo:    "77885",
+    nome:      "Piramutaba Congelada Posta 12X700GR PCT",
+    categoria:   "Piramutaba",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1792689930/77885_-_PIRAMUTABA_CONG_POSTA_12X700GR_PCT_futpau.jpg"]
+  },
+  {
+    codigo:    "15297",
+    nome:      "Camarao Vann Congelado Descascado 80/100 Pacote Com 2 KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409222/15297_-_CAMARAO_VANN_CONG_DESCASCADO_80100_6X2_KG_jzilxi.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409238/15297_-_CAMARAO_VANN_CONG_DESCASCADO_80100_6X2_KG_1_ijubsz.jpg"
+    ]
+  },
+  {
+    codigo:    "9427",
+    nome:      "Lula Tentaculos Congelado Bloco Agranel Saco",
+    categoria:   "Lula",
+    marca:     "FrioCenter",
+    imagens:   ["https://res.cloudinary.com/umvefw3m/image/upload/v1796409224/9427_-_LULA_TENTACULOS_CONG_BLOCO_AGR_SC_20KG_gshpea.jpg"]
+  },
+  {
+    codigo:    "7836",
+    nome:      "Camarao Sete Barbas Desc Cong Pacote 2KG",
+    categoria:   "Camarão",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409222/7836_-_CAMARAO_SETE_BARBAS_DESC_CONG_8X2KG_dxtqkg.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409226/7836_-_CAMARAO_SETE_BARBAS_DESC_CONG_8X2KG_1_fq3wqf.jpg"
+    ]
+  },
+  {
+    codigo:    "2538",
+    nome:      "Lula Tubo Bloco Congelado",
+    categoria:   "Lula",
+    marca:     "FrioCenter",
+    imagens:   [
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409226/2538_-_LULA_TUBO_BLOCO_CONGELADO_CX_10KG_eus28w.jpg",
+      "https://res.cloudinary.com/umvefw3m/image/upload/v1796409222/2538_-_LULA_TUBO_BLOCO_CONGELADO_CX_10KG_1_vfonhd.jpg"
+    ]
+  }
+];
+
+
+
+// ─────────────────────────────────────────────────────────────────────
+// RENDER GRID
+// ─────────────────────────────────────────────────────────────────────
+function render() {
+  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+
+  // Comando especial: %todos mostra todos os produtos
+  if (q === "%todos") {
+    const all = PRODUCTS;
+    document.getElementById("resultCount").textContent = `${all.length} produtos`;
+    document.getElementById("grid").innerHTML = all.map(p => cardHTML(p)).join("");
+    return;
+  }
+
+  // Filtro por espécie
+  let items = [];
+  if (activeGroup) {
+    items = PRODUCTS.filter(p =>
+      grupoDe(p) === activeGroup &&
+      (!activeCut  || corteDe(p) === activeCut) &&
+      (!activeType || p.categoria === activeType));
+  }
+
+  // Filtro por busca
+  if (q) {
+    items = PRODUCTS.filter(p =>
+      p.nome.toLowerCase().includes(q) || p.codigo.includes(q)
+    );
+  }
+
+  const grid = document.getElementById("grid");
+  const count = document.getElementById("resultCount");
+
+  if (!q && !activeGroup) {
+    grid.innerHTML = "";
+    count.textContent = "";
+    return;
+  }
+
+  count.textContent = `${items.length} produto${items.length !== 1 ? 's' : ''} encontrado${items.length !== 1 ? 's' : ''}`;
+
+  if (!items.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><span class="empty-icon">🔍</span>Nenhum produto encontrado.</div>`;
+    return;
+  }
+
+  grid.innerHTML = items.map(p => cardHTML(p)).join("");
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// MODAL
+// ─────────────────────────────────────────────────────────────────────
+
+// Grupos do menu. Tudo que não estiver em Vegetais ou Frutos do Mar é Peixes.
+const GRUPOS_MENU = ["Vegetais", "Frutos do Mar", "Peixes"];
+const GRUPO_POR_CATEGORIA = {
+  "Batata":  "Vegetais",
+  "Morango": "Vegetais",
+  "Camarão": "Frutos do Mar",
+  "Lula":    "Frutos do Mar"
+};
+function grupoDe(p) {
+  return GRUPO_POR_CATEGORIA[p.categoria] || "Peixes";
+}
+
+// ── CORTE (deduzido do nome do produto) ──
+function norm(s) {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+function corteDe(p) {
+  const n = norm(p.nome);
+  if (/\bposta/.test(n))       return "Posta";
+  if (/\blombo/.test(n))       return "Lombo";
+  if (/\bmanta/.test(n))       return "Manta";
+  if (/\bcostela/.test(n))     return "Costela";
+  if (/\bbanda/.test(n))       return "Banda";
+  if (/\bdesfiad/.test(n))     return "Desfiado";
+  if (/\bfile/.test(n))        return "Filé";
+  if (/\btentaculo/.test(n))   return "Tentáculos";
+  if (/\baneis/.test(n))       return "Anéis";
+  if (/\btubo/.test(n))        return "Tubo";
+  if (/\bdesc(ascado)?\b/.test(n)) return "Descascado";
+  if (/sem cabeca|\bhg\b/.test(n)) return "Sem cabeça";   // HG = sem cabeça, eviscerado
+  if (/\bevis/.test(n))        return "Eviscerado";
+  if (/\binteir/.test(n))      return "Inteiro";
+  // Sem corte no nome = peixe/fruto do mar inteiro (vegetais ficam em "Outros")
+  return grupoDe(p) === "Vegetais" ? "Outros" : "Inteiro";
+}
+
+// Ordem fixa dos botões de corte
+const CORTES_ORDEM = ["Filé", "Posta", "Lombo", "Manta", "Costela", "Banda", "Inteiro",
+                      "Sem cabeça", "Eviscerado", "Descascado", "Desfiado", "Anéis", "Tubo", "Tentáculos"];
+const LABEL_TIPO = { "Peixes": "Tipo de peixe", "Frutos do Mar": "Tipo de fruto do mar", "Vegetais": "Tipo de produto" };
+
+let activeGroup = null;  // categoria: Vegetais / Frutos do Mar / Peixes
+let activeCut   = null;  // corte (botões, depois de escolher a categoria)
+let activeType  = null;  // tipo (menu suspenso, depois de escolher a categoria)
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function buildMenus() {
+  // 1) Categorias (sem "Todos"; clicar de novo na ativa desmarca)
+  document.getElementById("groupMenu").innerHTML =
+    `<div class="species-label">Categoria</div>` +
+    GRUPOS_MENU.map(g => {
+      const n = PRODUCTS.filter(p => grupoDe(p) === g).length;
+      return `<button class="species-btn ${g === activeGroup ? 'active' : ''}"
+        onclick="setGroup('${g}')">${g} <span style="opacity:.6">${n}</span></button>`;
+    }).join("");
+
+  const cutEl  = document.getElementById("cutMenu");
+  const wrapEl = document.getElementById("typeWrap");
+
+  if (!activeGroup) {            // nada escolhido: só as 3 categorias
+    cutEl.innerHTML = "";
+    wrapEl.style.display = "none";
+    return;
+  }
+
+  const doGrupo = PRODUCTS.filter(p => grupoDe(p) === activeGroup);
+
+  // 2) Cortes da categoria (contagem respeita o tipo escolhido; 0 = desativado)
+  const baseCorte = activeType ? doGrupo.filter(p => p.categoria === activeType) : doGrupo;
+  const contCorte = {};
+  baseCorte.forEach(p => { const c = corteDe(p); contCorte[c] = (contCorte[c] || 0) + 1; });
+  const existentes = new Set(doGrupo.map(corteDe));
+  const cortes = CORTES_ORDEM.filter(c => existentes.has(c));
+
+  cutEl.innerHTML = cortes.length < 2 ? "" :
+    `<div class="species-label">Corte</div>` +
+    cortes.map(c => {
+      const n = contCorte[c] || 0;
+      const arg = JSON.stringify(c).replace(/'/g, "&#39;");
+      return `<button class="species-btn ${c === activeCut ? 'active' : ''}" ${n === 0 ? 'disabled' : ''}
+        onclick='setCut(${arg})'>${c} <span style="opacity:.6">${n}</span></button>`;
+    }).join("");
+
+  // 3) Menu suspenso de tipos da categoria (só os que têm o corte escolhido)
+  const baseTipo = activeCut ? doGrupo.filter(p => corteDe(p) === activeCut) : doGrupo;
+  const contTipo = {};
+  baseTipo.forEach(p => { contTipo[p.categoria] = (contTipo[p.categoria] || 0) + 1; });
+  const tipos = Object.keys(contTipo).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const totalTipos = new Set(doGrupo.map(p => p.categoria)).size;
+
+  wrapEl.style.display = totalTipos < 2 ? "none" : "";
+  document.getElementById("typeLabel").textContent = LABEL_TIPO[activeGroup] || "Tipo";
+  document.getElementById("typeSelect").innerHTML =
+    `<option value="">Selecione...</option>` +
+    tipos.map(t => `<option value="${esc(t)}" ${t === activeType ? 'selected' : ''}>${esc(t)} (${contTipo[t]})</option>`).join("");
+}
+
+function limparBusca() { document.getElementById("searchInput").value = ""; }
+
+function setGroup(g) {
+  activeGroup = (activeGroup === g) ? null : g;
+  activeCut = null;
+  activeType = null;
+  limparBusca();
+  buildMenus();
+  render();
+}
+
+function setCut(c) {
+  activeCut = (activeCut === c) ? null : c;   // clicar de novo desmarca
+  limparBusca();
+  buildMenus();
+  render();
+}
+
+function setType(t) {
+  activeType = t || null;
+  limparBusca();
+  buildMenus();
+  render();
+}
+
+function onSearch() {
+  const v = document.getElementById("searchInput").value.trim();
+  if (v && (activeGroup || activeCut || activeType)) {   // digitou: solta os filtros
+    activeGroup = null;
+    activeCut = null;
+    activeType = null;
+    buildMenus();
+  }
+  render();
+}
+
+let carouselImagens = [];
+let carouselIndex = 0;
+
+function cardHTML(p) {
+  return `
+    <div class="card" onclick="openModal('${p.codigo}')">
+      <div class="card-img-wrap">
+        ${p.imagens && p.imagens.length
+          ? `<img src="${p.imagens[0]}" alt="${p.nome}" loading="lazy">`
+          : `<div class="no-img"><span>📷</span>Sem foto disponível</div>`
+        }
+      </div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="card-code">#${p.codigo}</span>
+        </div>
+        <div class="card-name">${p.nome}</div>
+      </div>
+    </div>`;
+}
+
+function openModal(codigo) {
+  const p = PRODUCTS.find(x => x.codigo === codigo);
+  if (!p) return;
+
+  document.getElementById("modalCode").textContent = "Código: " + p.codigo;
+  document.getElementById("modalMarca").textContent = p.marca;
+  document.getElementById("modalCat").textContent   = p.categoria;
+  document.getElementById("modalName").textContent  = p.nome;
+
+  carouselImagens = p.imagens || [];
+  carouselIndex   = 0;
+
+  const wrap    = document.getElementById("modalImgWrap");
+  const actions = document.getElementById("modalActions");
+
+  if (!carouselImagens.length) {
+    wrap.innerHTML    = `<div class="no-img"><span>📷</span>Sem foto disponível</div>`;
+    actions.innerHTML = `<button class="btn-secondary" onclick="closeModal()" style="padding:12px 16px;font-size:18px;">✕</button>`;
+    document.getElementById("modalOverlay").classList.add("open");
+    return;
+  }
+
+  const multi = carouselImagens.length > 1;
+
+  wrap.innerHTML = `
+    <div class="carousel" id="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        ${carouselImagens.map((url, i) =>
+          `<img src="${url}" alt="${p.nome} - foto ${i+1}" loading="lazy">`
+        ).join("")}
+      </div>
+      ${multi ? `
+        <button class="carousel-btn prev" onclick="slideCarousel(-1)">&#8249;</button>
+        <button class="carousel-btn next" onclick="slideCarousel(1)">&#8250;</button>
+      ` : ""}
+    </div>
+    ${multi ? `
+      <div class="carousel-dots" id="carouselDots">
+        ${carouselImagens.map((_, i) =>
+          `<button class="carousel-dot ${i===0?'active':''}" onclick="goToSlide(${i})"></button>`
+        ).join("")}
+      </div>
+    ` : ""}
+  `;
+
+  actions.innerHTML = `
+    <div class="carousel-dl-btns">
+      ${carouselImagens.map((url, i) => `
+        <button class="btn-primary" onclick="downloadFoto('${url}','${p.codigo}',${i+1})">
+          ⬇ ${multi ? 'Foto '+(i+1) : 'Baixar foto'}
+        </button>
+      `).join("")}
+    </div>
+    <button class="btn-secondary" onclick="closeModal()" style="padding:12px 16px;font-size:18px;line-height:1;">✕</button>
+  `;
+
+  document.getElementById("modalOverlay").classList.add("open");
+}
+
+function slideCarousel(dir) {
+  carouselIndex = (carouselIndex + dir + carouselImagens.length) % carouselImagens.length;
+  updateCarousel();
+}
+
+function goToSlide(i) {
+  carouselIndex = i;
+  updateCarousel();
+}
+
+function updateCarousel() {
+  const track = document.getElementById("carouselTrack");
+  if (track) track.style.transform = `translateX(-${carouselIndex * 100}%)`;
+  document.querySelectorAll(".carousel-dot").forEach((d, i) =>
+    d.classList.toggle("active", i === carouselIndex)
+  );
+}
+
+function downloadFoto(url, codigo, num) {
+  const dlUrl = url.replace("/upload/", "/upload/fl_attachment/");
+  const a = document.createElement("a");
+  a.href = dlUrl;
+  a.download = codigo + (num > 1 ? `_foto${num}` : "") + (url.endsWith(".png") ? ".png" : ".jpg");
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").classList.remove("open");
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// EVENTOS
+// ─────────────────────────────────────────────────────────────────────
+document.getElementById("modalOverlay").addEventListener("click", e => {
+  if (e.target.id === "modalOverlay") closeModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+// ─────────────────────────────────────────────────────────────────────
+// INIT
+// (Futuramente: fetch('products.json').then(r=>r.json()).then(data => { PRODUCTS = data; init(); }))
+// ─────────────────────────────────────────────────────────────────────
+buildMenus();
+render();
+</script>
+</body>
+</html>
